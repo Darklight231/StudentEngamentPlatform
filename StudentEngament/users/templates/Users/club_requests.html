@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Club Join Requests{% endblock %}
+
+{% block content %}
+
+<h1>{{ club.name }} Join Requests</h1>
+
+{% if requests %}
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Requested At</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for req in requests %}
+        <tr>
+
+            <td>{{ req.user.username }}</td>
+
+            <td>{{ req.requested_at }}</td>
+
+            <td>{{ req.status }}</td>
+
+            <td>
+
+                {% if req.status == "pending" %}
+
+                    <!-- APPROVE -->
+                    <form method="post"
+                          action="{% url 'users:approve_membership' req.id %}"
+                          style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    <!-- REJECT -->
+                    <form method="post"
+                          action="{% url 'users:reject_membership' req.id %}"
+                          style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Reject
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <em>No actions available</em>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p>No pending join requests.</p>
+
+{% endif %}
+
+{% endblock %}
